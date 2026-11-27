@@ -8,11 +8,14 @@ CREATE TABLE IF NOT EXISTS products (
     description TEXT,
     price NUMERIC(10, 2) NOT NULL CHECK (price >= 0),
     image TEXT,
+    images TEXT[] NOT NULL DEFAULT '{}',
     sizes INTEGER[] NOT NULL DEFAULT '{}',
     stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE products ADD COLUMN IF NOT EXISTS images TEXT[] NOT NULL DEFAULT '{}';
 
 CREATE TABLE IF NOT EXISTS orders (
     id SERIAL PRIMARY KEY,
